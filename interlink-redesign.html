@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Interlink Global College — Computer Literacy & Training Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg:        #F6F6F6;
+    --bg-alt:    #E1E2E3;
+    --primary:   #083750;
+    --accent:    #94BDD1;
+    --accent-light: rgba(148,189,209,0.15);
+    --accent-mid: rgba(148,189,209,0.35);
+    --white:     #ffffff;
+    --text:      #083750;
+    --text-muted: #4a6a7a;
+    --text-light: #7a9aaa;
+    --border:    rgba(8,55,80,0.1);
+    --border-soft: rgba(8,55,80,0.06);
+    --shadow-sm: 0 1px 4px rgba(8,55,80,0.06), 0 1px 2px rgba(8,55,80,0.04);
+    --shadow-md: 0 4px 20px rgba(8,55,80,0.08);
+    --shadow-lg: 0 16px 48px rgba(8,55,80,0.12);
+    --radius:    18px;
+    --radius-sm: 12px;
+    --radius-xs: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ──────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 70px;
+    background: rgba(246,246,246,0.94);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 24px rgba(8,55,80,0.07); }
+
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: var(--primary);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-weight: 400; color: var(--accent); font-size: 20px;
+    flex-shrink: 0;
+  }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-name { font-weight: 700; font-size: 14px; color: var(--primary); line-height: 1.2; letter-spacing: -0.01em; }
+  .logo-tagline { font-size: 10px; color: var(--text-light); letter-spacing: 0.07em; text-transform: uppercase; font-weight: 500; }
+
+  .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted); text-decoration: none;
+    font-size: 14px; font-weight: 500;
+    padding: 6px 13px; border-radius: var(--radius-xs);
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { color: var(--primary); background: var(--accent-light); }
+  .nav-cta {
+    background: var(--primary) !important; color: var(--accent) !important;
+    padding: 9px 20px !important; font-weight: 600 !important;
+    border-radius: var(--radius-xs) !important;
+  }
+  .nav-cta:hover { background: #0a4565 !important; color: white !important; transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 6px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--primary); border-radius: 2px; transition: all 0.3s; }
+
+  /* ── HERO ─────────────────────────────────── */
+  #home {
+    min-height: 100vh;
+    background: var(--bg);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 100px 5% 60px;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(8,55,80,0.07) 1px, transparent 1px);
+    background-size: 30px 30px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-blob {
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle at 60% 40%, rgba(148,189,209,0.18) 0%, transparent 65%);
+    right: -100px; top: 50%; transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    max-width: 1200px; margin: 0 auto; width: 100%;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-light); border: 1px solid rgba(148,189,209,0.4);
+    padding: 6px 14px; border-radius: 100px; margin-bottom: 28px;
+    font-size: 11px; color: var(--primary); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .eyebrow-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 400; color: var(--primary); line-height: 1.06;
+    letter-spacing: -0.02em; margin-bottom: 26px;
+  }
+  .hero-title .accent-word { color: var(--accent); }
+
+  .hero-desc {
+    font-size: 17px; color: var(--text-muted); line-height: 1.8;
+    margin-bottom: 40px; font-weight: 300; max-width: 460px;
+  }
+
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 52px; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--primary); color: var(--accent);
+    padding: 14px 28px; border-radius: var(--radius-sm);
+    font-weight: 600; font-size: 15px; text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(8,55,80,0.2);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { background: #0a4565; color: white; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(8,55,80,0.28); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1.5px solid var(--border); color: var(--primary);
+    padding: 13px 26px; border-radius: var(--radius-sm);
+    font-weight: 500; font-size: 15px; text-decoration: none;
+    transition: all 0.2s; background: var(--white);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--primary); background: var(--accent-light); }
+
+  .hero-stats {
+    display: flex; gap: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif; font-size: 2.4rem;
+    font-weight: 400; color: var(--primary); line-height: 1;
+  }
+  .stat-num .hi { color: var(--accent); }
+  .stat-label { font-size: 13px; color: var(--text-light); margin-top: 5px; font-weight: 500; }
+
+  /* Hero Visual */
+  .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+  .hero-card-main {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px; padding: 30px;
+    box-shadow: var(--shadow-lg);
+    width: 100%; max-width: 370px;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+  .hc-header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .hc-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--primary);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-weight: 700; font-size: 17px;
+  }
+  .hc-name { color: var(--primary); font-weight: 600; font-size: 14px; }
+  .hc-role { color: var(--text-light); font-size: 12px; }
+  .hc-badge { background: rgba(148,189,209,0.2); color: var(--primary); border: 1px solid rgba(148,189,209,0.5); font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 100px; margin-left: auto; }
+  .hc-progress-label { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .hc-progress-label span:first-child { font-size: 13px; font-weight: 500; color: var(--primary); }
+  .hc-progress-label span:last-child { font-size: 13px; font-weight: 700; color: var(--accent); filter: brightness(0.75); }
+  .progress-bar { height: 6px; background: var(--bg-alt); border-radius: 3px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 3px; width: 68%; animation: fillBar 2s ease forwards; }
+  @keyframes fillBar { from{width:0} to{width:68%} }
+  .hc-modules { display: flex; flex-direction: column; gap: 9px; }
+  .hc-module { display: flex; align-items: center; gap: 12px; background: var(--bg); border-radius: 10px; padding: 11px 13px; border: 1px solid var(--border); }
+  .hc-mod-icon { width: 30px; height: 30px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-light); }
+  .hc-mod-title { font-size: 13px; font-weight: 500; color: var(--primary); }
+  .hc-mod-status { font-size: 11px; color: var(--text-light); margin-top: 1px; }
+  .done { color: #2d8c6c !important; }
+
+  .hero-chip {
+    position: absolute; background: var(--white); border-radius: 14px; padding: 11px 16px;
+    display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-lg);
+    font-size: 13px; font-weight: 600; color: var(--primary); white-space: nowrap;
+    border: 1px solid var(--border);
+  }
+  .chip-1 { top: 10px; right: -20px; animation: float 5s ease-in-out infinite; }
+  .chip-2 { bottom: 20px; left: -30px; animation: float 7s ease-in-out infinite reverse; }
+  .chip-icon { font-size: 18px; }
+
+  /* ── SECTION COMMONS ──────────────────────── */
+  section { padding: 100px 5%; }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); filter: brightness(0.7);
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::before { content: ''; display: inline-block; width: 18px; height: 2px; background: var(--accent); border-radius: 2px; }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.2vw, 2.9rem);
+    font-weight: 400; color: var(--primary); line-height: 1.15;
+    margin-bottom: 16px; letter-spacing: -0.02em;
+  }
+  .section-desc { font-size: 17px; color: var(--text-muted); line-height: 1.8; font-weight: 300; max-width: 560px; }
+  .section-header { margin-bottom: 56px; }
+  .section-header.centered { text-align: center; }
+  .section-header.centered .section-label { justify-content: center; }
+  .section-header.centered .section-label::before { display: none; }
+  .section-header.centered .section-desc { margin: 0 auto; }
+  .inner { max-width: 1200px; margin: 0 auto; }
+
+  /* ── ABOUT ─────────────────────────────────── */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-visual-block {
+    background: var(--primary);
+    border-radius: 24px; padding: 36px;
+    position: relative; overflow: hidden;
+  }
+  .about-visual-block::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(148,189,209,0.2), transparent 70%);
+    border-radius: 50%;
+  }
+  .about-icon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; position: relative; z-index: 1; }
+  .about-icon-card {
+    background: rgba(148,189,209,0.08); border: 1px solid rgba(148,189,209,0.15);
+    border-radius: 14px; padding: 22px 16px; text-align: center;
+    transition: all 0.2s;
+  }
+  .about-icon-card:hover { transform: translateY(-4px); background: rgba(148,189,209,0.15); }
+  .about-icon-card .icon { font-size: 30px; margin-bottom: 10px; }
+  .about-icon-card .label { color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 500; }
+  .about-floater {
+    position: absolute; bottom: -16px; right: -16px;
+    background: var(--accent); color: var(--primary);
+    border-radius: 16px; padding: 18px 22px;
+    font-weight: 700; font-size: 14px;
+    box-shadow: 0 8px 30px rgba(148,189,209,0.35);
+  }
+  .about-floater .big { font-size: 2.2rem; font-family: 'DM Serif Display', serif; line-height: 1; display: block; }
+  .value-list { display: flex; flex-direction: column; gap: 12px; margin-top: 30px; }
+  .value-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 16px 18px; background: var(--bg); border-radius: var(--radius);
+    border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+    transition: all 0.2s;
+  }
+  .value-item:hover { box-shadow: var(--shadow-md); transform: translateX(4px); }
+  .value-icon { width: 42px; height: 42px; background: var(--accent-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .value-text h4 { font-size: 15px; font-weight: 600; color: var(--primary); margin-bottom: 4px; }
+  .value-text p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── WHY ───────────────────────────────────── */
+  #why { background: var(--bg); }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .why-card {
+    background: var(--white); border-radius: 20px; padding: 30px 22px;
+    border: 1px solid var(--border);
+    transition: all 0.25s; position: relative; overflow: hidden;
+  }
+  .why-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .why-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .why-card:hover::before { transform: scaleX(1); }
+  .why-icon { font-size: 34px; margin-bottom: 16px; display: block; }
+  .why-card h3 { font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+  .why-card p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+  /* ── COURSES ───────────────────────────────── */
+  #courses { background: var(--white); }
+  .courses-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 44px; }
+  .filter-btn {
+    padding: 8px 20px; border-radius: 100px;
+    border: 1.5px solid var(--border); background: var(--bg);
+    font-size: 13px; font-weight: 500; color: var(--text-muted);
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--primary); }
+  .filter-btn.active {
+    background: var(--primary); border-color: var(--primary);
+    color: var(--accent); box-shadow: 0 4px 16px rgba(8,55,80,0.2);
+  }
+  .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
+  .course-card {
+    background: var(--bg); border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+    transition: all 0.25s; display: flex; flex-direction: column;
+  }
+  .course-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); background: var(--white); }
+  .course-card.hidden { display: none; }
+  .card-banner {
+    height: 110px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-banner-icon { font-size: 48px; position: relative; z-index: 1; }
+  .banner-certificate { background: linear-gradient(135deg, #083750, #0a4565); }
+  .banner-diploma     { background: linear-gradient(135deg, #083750, #94BDD1); }
+  .banner-advanced    { background: linear-gradient(135deg, #052840, #083750); }
+  .banner-programming { background: linear-gradient(135deg, #083750, #4a7a8a); }
+  .banner-design      { background: linear-gradient(135deg, #083750, #3d6070); }
+  .banner-english     { background: linear-gradient(135deg, #1a3a2a, #2d6050); }
+  .banner-shortcourse { background: linear-gradient(135deg, #3a2800, #7a5010); }
+  .card-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+  .card-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .card-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; }
+  .tag-certificate { background: var(--accent-light); color: var(--primary); border: 1px solid rgba(148,189,209,0.3); }
+  .tag-diploma     { background: rgba(100,130,200,0.1); color: #2a3a8a; border: 1px solid rgba(100,130,200,0.2); }
+  .tag-advanced    { background: rgba(100,50,150,0.08); color: #5a2a8a; border: 1px solid rgba(100,50,150,0.15); }
+  .tag-programming { background: rgba(40,150,80,0.08); color: #1a6a30; border: 1px solid rgba(40,150,80,0.15); }
+  .tag-design      { background: rgba(150,50,100,0.08); color: #7a1a50; border: 1px solid rgba(150,50,100,0.15); }
+  .tag-english     { background: rgba(30,100,70,0.08); color: #1a5040; border: 1px solid rgba(30,100,70,0.15); }
+  .tag-shortcourse { background: rgba(180,100,20,0.08); color: #7a4010; border: 1px solid rgba(180,100,20,0.15); }
+  .card-duration { font-size: 12px; color: var(--text-light); font-weight: 500; }
+  .card-title { font-family: 'DM Serif Display', serif; font-size: 18px; font-weight: 400; color: var(--primary); margin-bottom: 9px; line-height: 1.3; }
+  .card-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; flex: 1; margin-bottom: 18px; }
+  .card-modules { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .card-module-tag { font-size: 11px; background: var(--bg-alt); color: var(--text-muted); border-radius: 6px; padding: 4px 9px; font-weight: 500; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 16px; }
+  .card-price { font-family: 'DM Serif Display', serif; font-size: 1.4rem; font-weight: 400; color: var(--primary); }
+  .card-price .period { font-size: 12px; color: var(--text-light); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+  .card-enroll {
+    background: var(--primary); color: var(--accent); border: none;
+    padding: 9px 18px; border-radius: var(--radius-xs); font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .card-enroll:hover { background: #0a4565; color: white; transform: translateY(-1px); }
+
+  /* ── GALLERY ──────────────────────────────── */
+  #gallery { background: var(--bg); overflow: hidden; }
+  .gallery-section-header { margin-bottom: 50px; }
+
+  /* Shapeless / organic masonry layout */
+  .gallery-masonry {
+    columns: 4;
+    column-gap: 16px;
+    padding: 0;
+  }
+  @media (max-width: 1024px) { .gallery-masonry { columns: 3; } }
+  @media (max-width: 700px)  { .gallery-masonry { columns: 2; } }
+  @media (max-width: 480px)  { .gallery-masonry { columns: 1; } }
+
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    display: block;
+  }
+  /* Organic border-radius variation */
+  .gallery-item:nth-child(3n+1) { border-radius: 24px 8px 24px 8px; }
+  .gallery-item:nth-child(3n+2) { border-radius: 8px 24px 8px 24px; }
+  .gallery-item:nth-child(3n+3) { border-radius: 20px 20px 8px 20px; }
+
+  .gallery-item img,
+  .gallery-item video {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .gallery-item:hover img,
+  .gallery-item:hover video { transform: scale(1.04); }
+  .gallery-caption {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,55,80,0.82) 0%, transparent 55%);
+    opacity: 0;
+    transition: opacity 0.35s;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 18px 16px;
+    color: white;
+  }
+  .gallery-item:hover .gallery-caption { opacity: 1; }
+  .gallery-caption h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .gallery-caption p  { font-size: 12px; opacity: 0.75; }
+
+  /* video badge */
+  .vid-badge {
+    position: absolute; top: 10px; left: 10px;
+    background: rgba(8,55,80,0.75); color: var(--accent);
+    font-size: 11px; font-weight: 700; padding: 3px 9px;
+    border-radius: 100px; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  /* ── TESTIMONIALS ──────────────────────────── */
+  #testimonials { background: var(--primary); padding: 100px 5%; }
+  #testimonials .section-label { color: var(--accent); }
+  #testimonials .section-label::before { background: var(--accent); }
+  #testimonials .section-title { color: white; }
+  #testimonials .section-desc { color: rgba(255,255,255,0.55); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .testi-card {
+    background: rgba(148,189,209,0.07); border: 1px solid rgba(148,189,209,0.15);
+    border-radius: 20px; padding: 30px; transition: all 0.25s;
+  }
+  .testi-card:hover { background: rgba(148,189,209,0.12); transform: translateY(-4px); }
+  .testi-stars { display: flex; gap: 3px; margin-bottom: 16px; }
+  .star { color: var(--accent); font-size: 14px; }
+  .testi-text { color: rgba(255,255,255,0.75); font-size: 14px; line-height: 1.8; margin-bottom: 22px; font-weight: 300; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: var(--primary); flex-shrink: 0; background: var(--accent); }
+  .testi-name { color: white; font-weight: 600; font-size: 14px; }
+  .testi-course { color: rgba(255,255,255,0.4); font-size: 12px; }
+
+  /* ── BLOG ──────────────────────────────────── */
+  #blog { background: var(--white); }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .blog-card { background: var(--bg); border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: all 0.25s; display: flex; flex-direction: column; }
+  .blog-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .blog-img { height: 170px; display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative; overflow: hidden; }
+  .blog-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+  .blog-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .blog-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 100px; }
+  .blog-date { font-size: 12px; color: var(--text-light); font-weight: 500; }
+  .blog-title { font-family: 'DM Serif Display', serif; font-size: 18px; font-weight: 400; color: var(--primary); margin-bottom: 10px; line-height: 1.3; }
+  .blog-excerpt { font-size: 13px; color: var(--text-muted); line-height: 1.7; flex: 1; margin-bottom: 18px; }
+  .blog-author { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--border); padding-top: 16px; }
+  .blog-author-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--primary); flex-shrink: 0; background: var(--accent-mid); }
+  .blog-author-name { font-size: 13px; font-weight: 600; color: var(--primary); }
+  .blog-read { font-size: 12px; color: var(--text-light); }
+  .blog-read-link { font-size: 13px; font-weight: 600; color: var(--primary); text-decoration: none; margin-left: auto; display: flex; align-items: center; gap: 4px; }
+  .blog-read-link:hover { color: var(--accent); filter: brightness(0.75); }
+
+  /* ── TEAM ──────────────────────────────────── */
+  #team { background: var(--bg); }
+  .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .team-card { background: var(--white); border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: all 0.25s; text-align: center; }
+  .team-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .team-avatar-wrap { height: 190px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; background: var(--primary); }
+  .team-avatar { width: 90px; height: 90px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; font-weight: 700; color: var(--primary); border: 4px solid rgba(148,189,209,0.3); box-shadow: 0 8px 24px rgba(0,0,0,0.15); position: relative; z-index: 1; background: var(--accent); }
+  .team-body { padding: 18px 20px 24px; }
+  .team-name { font-family: 'DM Serif Display', serif; font-size: 17px; font-weight: 400; color: var(--primary); margin-bottom: 4px; }
+  .team-role { font-size: 12px; color: var(--text-light); font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 14px; }
+  .team-subjects { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+  .team-subj { background: var(--accent-light); color: var(--primary); font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(148,189,209,0.25); }
+
+  /* ── CONTACT ───────────────────────────────── */
+  #contact { background: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
+  .contact-info-block { display: flex; flex-direction: column; gap: 18px; margin-top: 32px; }
+  .info-row { display: flex; align-items: flex-start; gap: 16px; }
+  .info-icon { width: 44px; height: 44px; background: var(--accent-light); border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; border: 1px solid rgba(148,189,209,0.25); }
+  .info-label { font-size: 11px; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px; }
+  .info-value { font-size: 15px; font-weight: 500; color: var(--primary); }
+  .contact-form-wrap { background: var(--bg); border-radius: 22px; padding: 36px; border: 1px solid var(--border); }
+  .form-title { font-family: 'DM Serif Display', serif; font-size: 22px; font-weight: 400; color: var(--primary); margin-bottom: 28px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+  .form-group label { font-size: 13px; font-weight: 600; color: var(--primary); }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 12px 14px; border-radius: var(--radius-xs);
+    border: 1.5px solid var(--border); background: var(--white);
+    font-size: 14px; color: var(--primary); font-family: 'DM Sans', sans-serif;
+    outline: none; transition: border 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { min-height: 110px; resize: vertical; }
+  .form-submit {
+    width: 100%; padding: 13px; background: var(--primary);
+    color: var(--accent); border: none; border-radius: var(--radius-sm);
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s; box-shadow: 0 4px 16px rgba(8,55,80,0.2);
+  }
+  .form-submit:hover { background: #0a4565; color: white; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(8,55,80,0.28); }
+  .form-success { display: none; text-align: center; padding: 22px; color: #1a6a40; font-weight: 600; font-size: 16px; background: rgba(40,160,80,0.06); border-radius: 10px; margin-top: 12px; border: 1px solid rgba(40,160,80,0.2); }
+
+  /* ── FOOTER ────────────────────────────────── */
+  footer { background: var(--primary); color: rgba(255,255,255,0.55); padding: 64px 5% 32px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(148,189,209,0.12); }
+  .footer-about p { font-size: 14px; line-height: 1.8; margin-top: 18px; }
+  .footer-col h4 { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 18px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-col ul a:hover { color: white; }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; font-size: 13px; }
+  .footer-social { display: flex; gap: 10px; }
+  .social-icon { width: 36px; height: 36px; background: rgba(148,189,209,0.08); border: 1px solid rgba(148,189,209,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; transition: all 0.2s; cursor: pointer; text-decoration: none; color: var(--accent); }
+  .social-icon:hover { background: var(--accent); color: var(--primary); border-color: var(--accent); }
+
+  /* ── MODAL ─────────────────────────────────── */
+  .modal-overlay { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(8,55,80,0.6); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  .modal-box { background: var(--white); border-radius: 22px; padding: 36px; max-width: 460px; width: 100%; animation: slideUp 0.3s ease; border: 1px solid var(--border); }
+  @keyframes slideUp { from{transform:translateY(30px);opacity:0} to{transform:translateY(0);opacity:1} }
+  .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }
+  .modal-title { font-family: 'DM Serif Display', serif; font-size: 22px; font-weight: 400; color: var(--primary); }
+  .modal-close { background: none; border: none; cursor: pointer; font-size: 20px; color: var(--text-light); transition: color 0.2s; }
+  .modal-close:hover { color: var(--primary); }
+  .modal-course-info { background: var(--bg); border-radius: 11px; padding: 14px 18px; margin-bottom: 22px; font-size: 14px; color: var(--text-muted); border: 1px solid var(--border); }
+  .modal-course-info strong { color: var(--primary); display: block; font-size: 16px; margin-bottom: 4px; font-weight: 700; }
+  .modal-success { display: none; text-align: center; padding: 20px 0; }
+  .modal-success .success-icon { font-size: 52px; margin-bottom: 14px; }
+  .modal-success h3 { font-family: 'DM Serif Display', serif; color: var(--primary); font-size: 22px; margin-bottom: 10px; }
+  .modal-success p { color: var(--text-muted); font-size: 14px; line-height: 1.65; }
+  .modal-success .close-success { margin-top: 22px; padding: 12px 32px; background: var(--primary); color: var(--accent); border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+  .modal-success .close-success:hover { background: #0a4565; color: white; }
+
+  /* ── LIGHTBOX ───────────────────────────────── */
+  .lightbox { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(8,55,80,0.92); backdrop-filter: blur(12px); align-items: center; justify-content: center; }
+  .lightbox.open { display: flex; animation: fadeIn 0.2s; }
+  .lightbox-inner { position: relative; max-width: 90vw; max-height: 90vh; }
+  .lightbox-inner img, .lightbox-inner video { max-width: 100%; max-height: 85vh; border-radius: 16px; object-fit: contain; }
+  .lightbox-close { position: absolute; top: -18px; right: -18px; width: 40px; height: 40px; background: var(--accent); color: var(--primary); border: none; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+  /* ── MOBILE NAV ────────────────────────────── */
+  .mobile-nav { display: none; position: fixed; inset: 0; z-index: 199; background: var(--white); padding: 88px 5% 40px; flex-direction: column; gap: 4px; border-top: 1px solid var(--border); }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a { color: var(--text-muted); text-decoration: none; font-size: 18px; font-weight: 500; padding: 13px 0; border-bottom: 1px solid var(--border-soft); transition: color 0.2s; }
+  .mobile-nav a:hover { color: var(--primary); }
+  .mobile-nav .nav-cta-m { margin-top: 20px; padding: 15px; background: var(--primary); border-radius: 12px; color: var(--accent) !important; text-align: center; font-weight: 600; border: none; }
+
+  /* ── ANIMATIONS ─────────────────────────────── */
+  .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up-delay-1 { transition-delay: 0.1s; }
+  .fade-up-delay-2 { transition-delay: 0.2s; }
+  .fade-up-delay-3 { transition-delay: 0.3s; }
+  .fade-up-delay-4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ─────────────────────────────── */
+  @media (max-width: 1024px) {
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .chip-1, .chip-2 { display: none; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 72px 6%; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+    .courses-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .modal-box { padding: 26px 20px; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#home" class="nav-logo">
+    <div class="logo-icon">I</div>
+    <div class="logo-text">
+      <span class="logo-name">Interlink Global College</span>
+      <span class="logo-tagline">Computer Literacy & Training Center</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#courses" class="nav-cta">Enroll Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="closeMobileNav()">Home</a>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#courses" onclick="closeMobileNav()">Courses</a>
+  <a href="#gallery" onclick="closeMobileNav()">Gallery</a>
+  <a href="#blog" onclick="closeMobileNav()">Blog</a>
+  <a href="#team" onclick="closeMobileNav()">Our Team</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+  <a href="#courses" class="nav-cta-m" onclick="closeMobileNav()">Enroll Now →</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-blob"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Accredited Digital Learning Center
+      </div>
+      <h1 class="hero-title">
+        Unlock Your<br>
+        <span class="accent-word">Digital Future</span><br>
+        with Confidence
+      </h1>
+      <p class="hero-desc">
+        Gain industry-ready tech skills through expert-led programs in IT, programming, design, and more. Your career transformation starts here.
+      </p>
+      <div class="hero-actions">
+        <a href="#courses" class="btn-primary">Explore Programs →</a>
+        <a href="#about" class="btn-outline">Learn About Us</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">1,200<span class="hi">+</span></div>
+          <div class="stat-label">Graduates</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">24<span class="hi">+</span></div>
+          <div class="stat-label">Programs</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">98<span class="hi">%</span></div>
+          <div class="stat-label">Satisfaction</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <div class="hc-header">
+          <div class="hc-avatar">A</div>
+          <div class="hc-info">
+            <div class="hc-name">Amara Ceesay</div>
+            <div class="hc-role">Web Development Student</div>
+          </div>
+          <div class="hc-badge">Active</div>
+        </div>
+        <div class="hc-progress-label">
+          <span>Course Progress</span>
+          <span>68%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <div class="hc-modules">
+          <div class="hc-module">
+            <div class="hc-mod-icon">🌐</div>
+            <div>
+              <div class="hc-mod-title">HTML & CSS Foundations</div>
+              <div class="hc-mod-status done">✓ Completed</div>
+            </div>
+          </div>
+          <div class="hc-module">
+            <div class="hc-mod-icon">⚡</div>
+            <div>
+              <div class="hc-mod-title">JavaScript Essentials</div>
+              <div class="hc-mod-status done">✓ Completed</div>
+            </div>
+          </div>
+          <div class="hc-module">
+            <div class="hc-mod-icon">🔧</div>
+            <div>
+              <div class="hc-mod-title">React Framework</div>
+              <div class="hc-mod-status">In Progress</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-chip chip-1">
+        <span class="chip-icon">🏆</span>
+        <span>Top Rated College</span>
+      </div>
+      <div class="hero-chip chip-2">
+        <span class="chip-icon">📜</span>
+        <span>Certified Programs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="inner">
+    <div class="about-grid">
+      <div class="about-visual fade-up" style="position:relative">
+        <div class="about-visual-block">
+          <div class="about-icon-grid">
+            <div class="about-icon-card"><div class="icon">💻</div><div class="label">IT Fundamentals</div></div>
+            <div class="about-icon-card"><div class="icon">🎨</div><div class="label">Graphic Design</div></div>
+            <div class="about-icon-card"><div class="icon">🌐</div><div class="label">Web Development</div></div>
+            <div class="about-icon-card"><div class="icon">🔒</div><div class="label">Cybersecurity</div></div>
+          </div>
+        </div>
+        <div class="about-floater">
+          <span class="big">10+</span>
+          Years of Excellence
+        </div>
+      </div>
+      <div class="about-content fade-up fade-up-delay-1">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">Shaping Tomorrow's Digital Professionals</h2>
+        <p class="section-desc">Interlink Global College was founded with a clear mission: to democratize quality digital education and equip every learner with skills that matter in today's fast-evolving tech landscape.</p>
+        <div class="value-list">
+          <div class="value-item">
+            <div class="value-icon">🎯</div>
+            <div class="value-text">
+              <h4>Mission-Driven Education</h4>
+              <p>Our programs are crafted to align with real employer needs, ensuring graduates are work-ready from day one.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🤝</div>
+            <div class="value-text">
+              <h4>Inclusive & Accessible</h4>
+              <p>We believe great education should be within reach for everyone, regardless of background or prior experience.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🏅</div>
+            <div class="value-text">
+              <h4>Accredited Certificates</h4>
+              <p>Our qualifications are nationally recognized, giving graduates a competitive edge in the job market.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="inner">
+    <div class="section-header centered fade-up">
+      <div class="section-label">Why Interlink</div>
+      <h2 class="section-title">The Interlink Advantage</h2>
+      <p class="section-desc">We combine expert instruction, modern curriculum, and personalized support to give every student the best possible outcome.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up fade-up-delay-1">
+        <span class="why-icon">👨‍🏫</span>
+        <h3>Expert Instructors</h3>
+        <p>Learn from certified professionals with years of hands-on industry experience and a passion for teaching.</p>
+      </div>
+      <div class="why-card fade-up fade-up-delay-2">
+        <span class="why-icon">🖥️</span>
+        <h3>Modern Facilities</h3>
+        <p>Fully equipped computer labs, high-speed internet, and up-to-date software tools for an optimal learning environment.</p>
+      </div>
+      <div class="why-card fade-up fade-up-delay-3">
+        <span class="why-icon">📋</span>
+        <h3>Industry Curriculum</h3>
+        <p>Programs designed in collaboration with industry partners to ensure skills remain relevant and immediately applicable.</p>
+      </div>
+      <div class="why-card fade-up fade-up-delay-4">
+        <span class="why-icon">💼</span>
+        <h3>Career Support</h3>
+        <p>Dedicated career services, CV workshops, and job placement assistance to help you land your first or next role.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="inner">
+    <div class="section-header fade-up">
+      <div class="section-label">Our Programs</div>
+      <h2 class="section-title">Find Your Perfect Program</h2>
+      <p class="section-desc">From beginner certificates to advanced diplomas — we have a program designed for every stage of your journey.</p>
+    </div>
+    <div class="courses-filter fade-up">
+      <button class="filter-btn active" data-filter="all">All Programs</button>
+      <button class="filter-btn" data-filter="certificate">Certificate</button>
+      <button class="filter-btn" data-filter="diploma">Diploma</button>
+      <button class="filter-btn" data-filter="programming">Programming</button>
+      <button class="filter-btn" data-filter="design">Design</button>
+      <button class="filter-btn" data-filter="english">English</button>
+      <button class="filter-btn" data-filter="shortcourse">Short Courses</button>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card fade-up" data-category="certificate">
+        <div class="card-banner banner-certificate"><span class="card-banner-icon">🎓</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-tag tag-certificate">Certificate</span><span class="card-duration">3 Months</span></div>
+          <h3 class="card-title">Certificate in Computer Literacy</h3>
+          <p class="card-desc">Master the essentials of computing: operating systems, productivity suites, internet skills, and basic networking fundamentals.</p>
+          <div class="card-modules"><span class="card-module-tag">Windows OS</span><span class="card-module-tag">MS Office</span><span class="card-module-tag">Internet</span><span class="card-module-tag">Email</span></div>
+          <div class="card-footer">
+            <div class="card-price">D3,500 <span class="period">/ course</span></div>
+            <button class="card-enroll" onclick="openModal('Certificate in Computer Literacy','3 Months · D3,500')">Enroll →</button>
+          </div>
+        </div>
+      </div>
+      <div class="course-card fade-up fade-up-delay-1" data-category="diploma">
+        <div class="card-banner banner-diploma"><span class="card-banner-icon">📊</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-tag tag-diploma">Diploma</span><span class="card-duration">6 Months</span></div>
+          <h3 class="card-title">Diploma in IT & Business Computing</h3>
+          <p class="card-desc">A comprehensive diploma blending information technology with practical business applications and project management fundamentals.</p>
+          <div class="card-modules"><span class="card-module-tag">Databases</span><span class="card-module-tag">Networking</span><span class="card-module-tag">Spreadsheets</span><span class="card-module-tag">Presentations</span></div>
+          <div class="card-footer">
+            <div class="card-price">D6,000 <span class="period">/ course</span></div>
+            <button class="card-enroll" onclick="openModal('Diploma in IT & Business Computing','6 Months · D6,000')">Enroll →</button>
+          </div>
+        </div>
+      </div>
+      <div class="course-card fade-up fade-up-delay-2" data-category="diploma">
+        <div class="card-banner banner-advanced"><span class="card-banner-icon">🚀</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-tag tag-advanced">Advanced Diploma</span><span class="card-duration">12 Months</span></div>
+          <h3 class="card-title">Advanced Diploma in Information Technology</h3>
+          <p class="card-desc">A deep-dive advanced qualification covering hardware, software engineering, networking, and systems administration.</p>
+          <div class="card-modules"><span class="card-module-tag">System Admin</span><span class="card-module-tag">Cloud Computing</span><span class="card-module-tag">Linux</span></div>
+          <div class="card-footer">
+            <div class="card-price">D10,500 <span class="period">/ course</span></div>
+            <button class="card-enroll" onclick="openModal('Advanced Diploma in Information Technology','12 Months · D10,500')">Enroll →</button>
+          </div>
+        </div>
+      </div>
+      <div class="course-card fade-up" data-category="programming">
+        <div class="card-banner banner-programming"><span class="card-banner-icon">🌐</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-tag tag-programming">Programming</span><span class="card-duration">5 Months</span></div>
+          <h3 class="card-title">Web Development Bootcamp</h3>
+          <p class="card-desc">Build modern, responsive websites and web apps with HTML, CSS, JavaScript and popular frameworks like React.</p>
+          <div class="card-modules"><span class="card-module-tag">HTML/CSS</span><span class="card-module-tag">JavaScript</span><span class="card-module-tag">React</span><span class="card-module-tag">Node.js</span></div>
+          <div class="card-footer">
+            <div class="card-price">D7,500 <span class="period">/ course</span></div>
+            <button class="card-enroll" onclick="openModal('Web Development Bootcamp','5 Months · D7,500')">Enroll →</button>
+          </div>
+        </div>
+      </div>
+      <div class="course-card fade-up fade-up-delay-1" data-category="programming">
+        <div class="card-banner banner-programming"><span class="card-banner-icon">🐍</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-tag tag-programming">Programming</span><span class="card-duration">4 Months</span></div>
+          <h3 class="card-title">Python Programming Essentials</h3>
+          <p class="card-desc">From fundamentals to practical applications — learn Python for data analysis, automation, and scripting.</p>
+          <div class="card-modules"><span class="card-module-tag">Python 3</span><span class="card-module-tag">Data Structures</span><span class="card-module-tag">Automation</span></div>
+          <div class="card-footer">
+            <div class="card-price">D6,500 <span class="period">/ course</span></div>
+            <button class="card-enroll" onclick="openModal('Python Programming Essentials','4 Months · D6,500')">Enroll →</button>
+          </div>
+        </div>
+      </div>
+      <div class="course-card fade-up fade-up-delay-2" data-category="design">
+        <div class="card-banner banner-design"><span class="card-banner-icon">🎨</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-tag tag-design">Design</span><span class="card-duration">4 Months</span></div>
+          <h3 class="card-title">Professional Graphic Design</h3>
+          <p class="card-desc">Master Adobe Creative Suite and develop a strong design portfolio with real-world brand and print projects.</p>
+          <div class="card-modules"><span class="card-module-tag">Photoshop</span><span class="card-module-tag">Illustrator</span><span class="card-module-tag">InDesign</span><span class="card-module-tag">Branding</span></div>
+          <div class="card-footer">
+            <div class="card-price">D6,000 <span class="period">/ course</span></div>
+            <button class="card-enroll" onclick="openModal('Professional Graphic Design','4 Months · D6,000')">Enroll →</button>
+          </div>
+        </div>
+      </div>
+      <div class="course-card fade-up" data-category="english">
+        <div class="card-banner banner-english"><span class="card-banner-icon">📖</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-tag tag-english">English</span><span class="card-duration">3 Months</span></div>
+          <h3 class="card-title">English Language Course</h3>
+          <p class="card-desc">Develop strong written and spoken English skills for professional environments, academic settings, and daily communication.</p>
+          <div class="card-modules"><span class="card-module-tag">Grammar</span><span class="card-module-tag">Business Writing</span><span class="card-module-tag">Speaking</span></div>
+          <div class="card-footer">
+            <div class="card-price">D4,000 <span class="period">/ course</span></div>
+            <button class="card-enroll" onclick="openModal('English Language Course','3 Months · D4,000')">Enroll →</button>
+          </div>
+        </div>
+      </div>
+      <div class="course-card fade-up fade-up-delay-1" data-category="shortcourse">
+        <div class="card-banner banner-shortcourse"><span class="card-banner-icon">⚡</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-tag tag-shortcourse">Short Course</span><span class="card-duration">6 Weeks</span></div>
+          <h3 class="card-title">Typing & MS Office Essentials</h3>
+          <p class="card-desc">Build speed and accuracy in typing while mastering the complete Microsoft Office productivity suite used in every workplace.</p>
+          <div class="card-modules"><span class="card-module-tag">Word</span><span class="card-module-tag">Excel</span><span class="card-module-tag">PowerPoint</span><span class="card-module-tag">Typing</span></div>
+          <div class="card-footer">
+            <div class="card-price">D2,500 <span class="period">/ course</span></div>
+            <button class="card-enroll" onclick="openModal('Typing & MS Office Essentials','6 Weeks · D2,500')">Enroll →</button>
+          </div>
+        </div>
+      </div>
+      <div class="course-card fade-up fade-up-delay-2" data-category="shortcourse">
+        <div class="card-banner banner-advanced"><span class="card-banner-icon">🔐</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-tag tag-shortcourse">Short Course</span><span class="card-duration">8 Weeks</span></div>
+          <h3 class="card-title">Cybersecurity Awareness</h3>
+          <p class="card-desc">Understand online threats, safe browsing habits, data protection best practices, and how to secure personal and business systems.</p>
+          <div class="card-modules"><span class="card-module-tag">Threat Detection</span><span class="card-module-tag">Data Privacy</span><span class="card-module-tag">Password Security</span></div>
+          <div class="card-footer">
+            <div class="card-price">D3,000 <span class="period">/ course</span></div>
+            <button class="card-enroll" onclick="openModal('Cybersecurity Awareness','8 Weeks · D3,000')">Enroll →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="inner">
+    <div class="section-header centered gallery-section-header fade-up">
+      <div class="section-label">Campus Life</div>
+      <h2 class="section-title">Life at Interlink Global</h2>
+      <p class="section-desc">A peek inside our vibrant campus — modern labs, collaborative spaces, and a community that learns and grows together.</p>
+    </div>
+
+    <div class="gallery-masonry fade-up">
+
+      <!-- Photo items using Picsum for tech/education themed images -->
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=80" alt="Students in computer lab" loading="lazy">
+        <div class="gallery-caption"><h4>Computer Lab</h4><p>50+ modern workstations</p></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80" alt="Students collaborating" loading="lazy">
+        <div class="gallery-caption"><h4>Collaboration</h4><p>Group learning sessions</p></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=600&q=80" alt="Coding class" loading="lazy">
+        <div class="gallery-caption"><h4>Coding Class</h4><p>Hands-on programming</p></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80" alt="Graduation ceremony" loading="lazy">
+        <div class="gallery-caption"><h4>Graduation Day</h4><p>Celebrating our graduates</p></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=600&q=80" alt="Design workshop" loading="lazy">
+        <div class="gallery-caption"><h4>Design Workshop</h4><p>Creative sessions in action</p></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80" alt="Instructor teaching" loading="lazy">
+        <div class="gallery-caption"><h4>Expert Instruction</h4><p>Industry-certified tutors</p></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80" alt="Programming session" loading="lazy">
+        <div class="gallery-caption"><h4>Web Dev Bootcamp</h4><p>Building real projects</p></div>
+      </div>
+
+      <!-- Video items using sample mp4 sources -->
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <span class="vid-badge">▶ Video</span>
+        <video muted loop autoplay playsinline poster="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=600&q=80">
+          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        </video>
+        <div class="gallery-caption"><h4>Campus Tour</h4><p>See our facilities</p></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1544531585-9847b68c8c86?w=600&q=80" alt="Study groups" loading="lazy">
+        <div class="gallery-caption"><h4>Study Groups</h4><p>Peer-to-peer learning</p></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80" alt="Team work" loading="lazy">
+        <div class="gallery-caption"><h4>Team Projects</h4><p>Real-world experience</p></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <span class="vid-badge">▶ Video</span>
+        <video muted loop autoplay playsinline poster="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80">
+          <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+        </video>
+        <div class="gallery-caption"><h4>Student Life</h4><p>A day at Interlink</p></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=600&q=80" alt="Certificate ceremony" loading="lazy">
+        <div class="gallery-caption"><h4>Certificate Ceremony</h4><p>Moments of achievement</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner" id="lightboxInner">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="inner">
+    <div class="section-header centered testimonials-header fade-up">
+      <div class="section-label">Student Stories</div>
+      <h2 class="section-title">What Our Graduates Say</h2>
+      <p class="section-desc">Real results from real students — discover how Interlink helped transform their careers.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card fade-up fade-up-delay-1">
+        <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">"The Web Development Bootcamp completely changed my career. I landed a job as a junior developer just two months after completing the course. The instructors are outstanding."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#94BDD1">F</div>
+          <div>
+            <div class="testi-name">Fatou Jallow</div>
+            <div class="testi-course">Web Development Bootcamp</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up fade-up-delay-2">
+        <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">"I started with zero computer knowledge and graduated with a full diploma. Interlink's teaching style is patient, practical, and incredibly effective. I'm now working in IT support."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#83adc1">M</div>
+          <div>
+            <div class="testi-name">Modou Sanneh</div>
+            <div class="testi-course">Diploma in IT & Business Computing</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up fade-up-delay-3">
+        <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">"The graphic design program was well-structured and immediately applicable. I now freelance for three companies and have grown my own studio. Best decision I ever made."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#6a9db0">A</div>
+          <div>
+            <div class="testi-name">Aminata Barry</div>
+            <div class="testi-course">Professional Graphic Design</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="inner">
+    <div class="section-header fade-up">
+      <div class="section-label">Insights & News</div>
+      <h2 class="section-title">Latest from Interlink</h2>
+      <p class="section-desc">Stay up to date with tips, industry insights, and news from our college community.</p>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card fade-up">
+        <div class="blog-img" style="background:linear-gradient(135deg,#083750,#94BDD1)">💡</div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span class="blog-tag" style="background:var(--accent-light);color:var(--primary)">Career Tips</span>
+            <span class="blog-date">Apr 28, 2025</span>
+          </div>
+          <h3 class="blog-title">5 Essential Tech Skills Employers Are Looking for in 2025</h3>
+          <p class="blog-excerpt">The job market is evolving fast. Here are the most in-demand digital skills that will give you a competitive edge this year and beyond.</p>
+          <div class="blog-author">
+            <div class="blog-author-avatar">K</div>
+            <div>
+              <div class="blog-author-name">Kebba Marong</div>
+              <div class="blog-read">5 min read</div>
+            </div>
+            <a href="#" class="blog-read-link">Read →</a>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card fade-up fade-up-delay-1">
+        <div class="blog-img" style="background:linear-gradient(135deg,#083750,#4a7a8a)">🌐</div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span class="blog-tag" style="background:rgba(40,150,80,0.08);color:#1a6a30">Web Dev</span>
+            <span class="blog-date">Apr 14, 2025</span>
+          </div>
+          <h3 class="blog-title">Why Every Business Needs a Mobile-Friendly Website in 2025</h3>
+          <p class="blog-excerpt">Mobile internet usage now accounts for over 60% of all web traffic. Here's why responsive design is no longer optional for any business.</p>
+          <div class="blog-author">
+            <div class="blog-author-avatar" style="background:rgba(40,150,80,0.15);color:#1a6a30">L</div>
+            <div>
+              <div class="blog-author-name">Lamin Fatty</div>
+              <div class="blog-read">4 min read</div>
+            </div>
+            <a href="#" class="blog-read-link">Read →</a>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card fade-up fade-up-delay-2">
+        <div class="blog-img" style="background:linear-gradient(135deg,#2a1800,#7a5010)">🎓</div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span class="blog-tag" style="background:rgba(180,100,20,0.08);color:#7a4010">College News</span>
+            <span class="blog-date">Mar 30, 2025</span>
+          </div>
+          <h3 class="blog-title">Interlink Celebrates Record 300 Graduates at Annual Ceremony</h3>
+          <p class="blog-excerpt">This year's graduation ceremony was our biggest yet, with 300 students receiving their certificates and diplomas across all programs.</p>
+          <div class="blog-author">
+            <div class="blog-author-avatar" style="background:rgba(180,100,20,0.15);color:#7a4010">A</div>
+            <div>
+              <div class="blog-author-name">Admin Team</div>
+              <div class="blog-read">3 min read</div>
+            </div>
+            <a href="#" class="blog-read-link">Read →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="inner">
+    <div class="section-header centered fade-up">
+      <div class="section-label">Our Experts</div>
+      <h2 class="section-title">Meet the Teaching Team</h2>
+      <p class="section-desc">Our instructors bring years of industry experience to the classroom, making learning practical, relevant, and engaging.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card fade-up fade-up-delay-1">
+        <div class="team-avatar-wrap">
+          <div class="team-avatar">👨‍💼</div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Mr. Ousman Bojang</div>
+          <div class="team-role">Head of IT</div>
+          <div class="team-subjects"><span class="team-subj">Networking</span><span class="team-subj">Linux</span><span class="team-subj">Security</span></div>
+        </div>
+      </div>
+      <div class="team-card fade-up fade-up-delay-2">
+        <div class="team-avatar-wrap">
+          <div class="team-avatar">👩‍🏫</div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Ms. Isatou Sowe</div>
+          <div class="team-role">Lead Developer</div>
+          <div class="team-subjects"><span class="team-subj">Web Dev</span><span class="team-subj">Python</span><span class="team-subj">React</span></div>
+        </div>
+      </div>
+      <div class="team-card fade-up fade-up-delay-3">
+        <div class="team-avatar-wrap">
+          <div class="team-avatar">👨‍🎨</div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Mr. Alieu Camara</div>
+          <div class="team-role">Design Instructor</div>
+          <div class="team-subjects"><span class="team-subj">Photoshop</span><span class="team-subj">Illustrator</span><span class="team-subj">UI/UX</span></div>
+        </div>
+      </div>
+      <div class="team-card fade-up fade-up-delay-4">
+        <div class="team-avatar-wrap">
+          <div class="team-avatar">👩‍💻</div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Ms. Binta Touray</div>
+          <div class="team-role">Business & IT</div>
+          <div class="team-subjects"><span class="team-subj">Excel</span><span class="team-subj">Databases</span><span class="team-subj">Office</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="inner">
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="section-label">Get in Touch</div>
+        <h2 class="section-title">We'd Love to Hear From You</h2>
+        <p class="section-desc">Have a question about our programs? Ready to enroll? Reach out and our team will be happy to help.</p>
+        <div class="contact-info-block">
+          <div class="info-row">
+            <div class="info-icon">📍</div>
+            <div><div class="info-label">Address</div><div class="info-value">Main Street, City Center</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📞</div>
+            <div><div class="info-label">Phone</div><div class="info-value">+220 000 0000</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">✉️</div>
+            <div><div class="info-label">Email</div><div class="info-value">info@interlinkglobal.edu</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🕐</div>
+            <div><div class="info-label">Hours</div><div class="info-value">Mon–Fri: 8am – 6pm</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up fade-up-delay-1">
+        <div class="contact-form-wrap">
+          <div class="form-title">Send Us a Message</div>
+          <form id="contactForm" onsubmit="submitContact(event)">
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input type="text" placeholder="Your first name" required /></div>
+              <div class="form-group"><label>Last Name</label><input type="text" placeholder="Your last name" required /></div>
+            </div>
+            <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com" required /></div>
+            <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+220 000 0000" /></div>
+            <div class="form-group">
+              <label>Program of Interest</label>
+              <select>
+                <option>Select a program…</option>
+                <option>Certificate in Computer Literacy</option>
+                <option>Diploma in IT & Business Computing</option>
+                <option>Advanced Diploma in IT</option>
+                <option>Web Development Bootcamp</option>
+                <option>Python Programming Essentials</option>
+                <option>Professional Graphic Design</option>
+                <option>English Language Course</option>
+                <option>Typing & MS Office Essentials</option>
+                <option>Cybersecurity Awareness</option>
+                <option>Other / General Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Message</label><textarea placeholder="Tell us how we can help you…"></textarea></div>
+            <button type="submit" class="form-submit">Send Message →</button>
+          </form>
+          <div class="form-success" id="formSuccess">🎉 Thank you! Your message has been received. We'll be in touch within 24 hours.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-about">
+        <a href="#home" class="nav-logo">
+          <div class="logo-icon">I</div>
+          <div class="logo-text">
+            <span class="logo-name" style="color:white">Interlink Global College</span>
+            <span class="logo-tagline">Computer Literacy & Training Center</span>
+          </div>
+        </a>
+        <p>Dedicated to delivering quality digital education and empowering individuals with the skills they need to thrive in a technology-driven world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="#courses">Certificate Program</a></li>
+          <li><a href="#courses">Diploma Program</a></li>
+          <li><a href="#courses">Advanced Diploma</a></li>
+          <li><a href="#courses">Programming Courses</a></li>
+          <li><a href="#courses">Graphic Design</a></li>
+          <li><a href="#courses">English Language</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">Main Street, City Center</a></li>
+          <li><a href="tel:+220000000">+220 000 0000</a></li>
+          <li><a href="mailto:info@interlinkglobal.edu">info@interlinkglobal.edu</a></li>
+          <li><a href="#">Mon–Fri: 8am – 6pm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Interlink Global College. All rights reserved.</span>
+      <div class="footer-social">
+        <a class="social-icon" href="#" title="Facebook">f</a>
+        <a class="social-icon" href="#" title="Twitter">𝕏</a>
+        <a class="social-icon" href="#" title="Instagram">📷</a>
+        <a class="social-icon" href="#" title="WhatsApp">💬</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ENROLL MODAL -->
+<div class="modal-overlay" id="enrollModal" onclick="closeModalOnOverlay(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">Enroll in This Program</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-course-info" id="modalCourseInfo">
+      <strong id="modalCourseName">Course Name</strong>
+      <span id="modalCourseDetails">Details</span>
+    </div>
+    <div id="modalFormArea">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" id="mFirstName" placeholder="Your first name" /></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="mLastName" placeholder="Your last name" /></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" id="mEmail" placeholder="you@example.com" /></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" id="mPhone" placeholder="+220 000 0000" /></div>
+      <button class="form-submit" onclick="submitEnroll()" style="margin-top:4px;">Submit Enrollment →</button>
+    </div>
+    <div class="modal-success" id="modalSuccess">
+      <div class="success-icon">🎓</div>
+      <h3>Enrollment Received!</h3>
+      <p>Thank you for your interest in <strong id="successCourse">this program</strong>. Our admissions team will contact you within 24 hours.</p>
+      <button class="close-success" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // NAV SCROLL
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+
+  // HAMBURGER
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+  function closeMobileNav() { mobileNav.classList.remove('open'); }
+
+  // COURSE FILTER
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.course-card').forEach(card => {
+        card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+      });
+    });
+  });
+
+  // MODAL
+  function openModal(courseName, courseDetails) {
+    document.getElementById('modalCourseName').textContent = courseName;
+    document.getElementById('modalCourseDetails').textContent = courseDetails;
+    document.getElementById('modalFormArea').style.display = 'block';
+    document.getElementById('modalSuccess').style.display = 'none';
+    document.getElementById('enrollModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('enrollModal').classList.remove('open');
+    document.body.style.overflow = '';
+    ['mFirstName','mLastName','mEmail','mPhone'].forEach(id => document.getElementById(id).value = '');
+  }
+  function closeModalOnOverlay(e) { if (e.target === e.currentTarget) closeModal(); }
+  function submitEnroll() {
+    const fn = document.getElementById('mFirstName').value.trim();
+    const ln = document.getElementById('mLastName').value.trim();
+    const em = document.getElementById('mEmail').value.trim();
+    if (!fn || !ln || !em) { alert('Please fill in your name and email to continue.'); return; }
+    document.getElementById('successCourse').textContent = document.getElementById('modalCourseName').textContent;
+    document.getElementById('modalFormArea').style.display = 'none';
+    document.getElementById('modalSuccess').style.display = 'block';
+  }
+
+  // CONTACT FORM
+  function submitContact(e) {
+    e.preventDefault();
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  // LIGHTBOX
+  function openLightbox(item) {
+    const lb = document.getElementById('lightbox');
+    const inner = document.getElementById('lightboxInner');
+    // Remove old media
+    inner.querySelectorAll('img,video').forEach(el => el.remove());
+    const media = item.querySelector('img') || item.querySelector('video');
+    if (!media) return;
+    const clone = media.cloneNode(true);
+    clone.removeAttribute('style');
+    if (clone.tagName === 'VIDEO') { clone.controls = true; clone.autoplay = true; }
+    inner.insertBefore(clone, inner.firstChild);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(e) {
+    if (!e || e.target === document.getElementById('lightbox') || e.target.classList.contains('lightbox-close')) {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  // SCROLL ANIMATIONS
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // SMOOTH SCROLL
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // ESC to close modals
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeLightbox({target: document.getElementById('lightbox')});
+      closeModal();
+    }
+  });
+</script>
+</body>
+</html>
