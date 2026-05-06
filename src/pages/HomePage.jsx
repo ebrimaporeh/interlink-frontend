@@ -26,7 +26,7 @@ export default function HomePage() {
 
   return (
     <>
-      <Nav />
+      {/* <Nav /> */}
       <main>
         <HeroSection />
         <AboutSection />
@@ -38,7 +38,7 @@ export default function HomePage() {
         <TeamSection />
         <ContactSection />
       </main>
-      <Footer />
+      {/* <Footer /> */}
       {enrollCourse && <EnrollModal course={enrollCourse} onClose={() => setEnrollCourse(null)} />}
     </>
   );

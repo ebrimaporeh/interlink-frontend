@@ -9,7 +9,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center relative overflow-hidden pt-[100px] pb-[60px] px-[5%]"
+      className=" py-10 md:py-20 items-center relative overflow-hidden px-[5%]"
       style={{ background: "var(--bg)" }}
     >
       <div className="hero-pattern" />
