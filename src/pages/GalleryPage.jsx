@@ -501,7 +501,6 @@ export default function GalleryPage() {
         </div>
       )}
 
-      <Footer />
 
       <style jsx>{`
         @keyframes fadeUp {

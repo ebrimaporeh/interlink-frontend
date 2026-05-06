@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Nav } from "../components/common/Nav.jsx";
-import { Footer } from "../components/sections/Footer.jsx";
 import { useFadeUp } from "../hooks/useFadeUp.js";
 import { courses, courseFilters } from "../data/data.js";
 import { EnrollModal } from "../components/common/EnrollModal.jsx";

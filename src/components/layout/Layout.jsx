@@ -22,6 +22,7 @@ import {
   FaClock,
   FaChevronRight
 } from 'react-icons/fa';
+import { ScrollToTop } from '../common/ScrollToTop';
 
 export function Layout() {
   const [scrolled, setScrolled] = useState(false);
@@ -221,6 +222,7 @@ export function Layout() {
           </a>
         </div>
       </div>
+      <ScrollToTop/>
 
       {/* Main Content - Outlet for page content */}
       <main className="pt-[70px]">

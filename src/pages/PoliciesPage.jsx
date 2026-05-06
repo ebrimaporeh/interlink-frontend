@@ -724,7 +724,6 @@ export default function PoliciesPage() {
         </section>
       </main>
 
-      <Footer />
 
       <style jsx>{`
         @keyframes fadeUp {
