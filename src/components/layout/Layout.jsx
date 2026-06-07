@@ -57,7 +57,7 @@ export function Layout() {
     { path: '/gallery', label: 'Gallery', icon: FaImages },
     { path: '/resources', label: 'Resources', icon: FaFileAlt },
     { path: '/policies', label: 'Policies', icon: FaShieldAlt },
-    { path: '/blog', label: 'Blog', icon: FaPenNib },
+    // { path: '/blog', label: 'Blog', icon: FaPenNib },
     // { path: '/team', label: 'Team', icon: FaUsers },
     { path: '/contact', label: 'Contact', icon: FaEnvelope },
   ];

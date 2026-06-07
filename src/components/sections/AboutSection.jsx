@@ -1,6 +1,32 @@
-import { aboutIconCards, aboutValues } from "../../data/data.js";
+import { aboutIconCards, aboutValues as staticAboutValues } from "../../data/data.js";
+import { useAbout } from "../../hooks/useContent.js";
+import { Target, Users, Award, Star, Zap, BookOpen, Globe, Shield } from "lucide-react";
+
+const ICON_MAP = {
+  Target, Users, Award, Star, Zap, BookOpen, Globe, Shield,
+};
+
+function transformCoreValues(apiValues) {
+  if (!Array.isArray(apiValues) || apiValues.length === 0) return null;
+  return apiValues.map((v) => ({
+    icon: ICON_MAP[v.icon] || Target,
+    title: v.title || '',
+    desc: v.description || v.desc || '',
+  }));
+}
 
 export function AboutSection() {
+  const { data: aboutData } = useAbout();
+
+  const apiValues = aboutData?.core_values ? transformCoreValues(aboutData.core_values) : null;
+  const values = apiValues || staticAboutValues;
+
+  const description = aboutData?.mission
+    ? (typeof aboutData.mission === 'string'
+        ? aboutData.mission.replace(/<[^>]+>/g, '').trim()
+        : null)
+    : null;
+
   return (
     <section id="about" className="py-10 px-[5%]" style={{ background: "var(--white)" }}>
       <div className="max-w-[1200px] mx-auto">
@@ -23,13 +49,6 @@ export function AboutSection() {
                 ))}
               </div>
             </div>
-            <div
-              className="absolute -bottom-4 -right-4 rounded-2xl px-5 py-4 font-bold text-sm"
-              style={{ background: "var(--accent)", color: "var(--primary)", boxShadow: "0 8px 30px rgba(148,189,209,0.35)" }}
-            >
-              <span className="block text-[2.2rem] leading-none" style={{ fontFamily: "'DM Serif Display', serif" }}>10+</span>
-              Years of Excellence
-            </div>
           </div>
 
           {/* Content */}
@@ -38,29 +57,32 @@ export function AboutSection() {
               Our Story
             </div>
             <h2 className="mb-4" style={{ fontFamily: "'DM Serif Display', serif", fontSize: "clamp(2rem,3.2vw,2.9rem)", color: "var(--primary)", lineHeight: 1.15, letterSpacing: "-0.02em" }}>
-              Shaping Tomorrow's Digital Professionals
+              {aboutData?.title || "Shaping Tomorrow's Digital Professionals"}
             </h2>
             <p className="mb-6 font-light" style={{ fontSize: 17, color: "var(--text-muted)", lineHeight: 1.8 }}>
-              Interlink Global College was founded with a clear mission: to democratize quality digital education and equip every learner with skills that matter in today's fast-evolving tech landscape.
+              {description || "Interlink Global College was founded with a clear mission: to democratize quality digital education and equip every learner with skills that matter in today's fast-evolving tech landscape."}
             </p>
             <div className="flex flex-col gap-3">
-              {aboutValues.map((v) => (
-                <div
-                  key={v.title}
-                  className="flex gap-4 items-start px-4 py-4 rounded-[18px] transition-all cursor-default"
-                  style={{ background: "var(--bg)", border: "1px solid var(--border)", boxShadow: "var(--shadow-sm)" }}
-                  onMouseEnter={(e) => { e.currentTarget.style.boxShadow = "var(--shadow-md)"; e.currentTarget.style.transform = "translateX(4px)"; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.boxShadow = "var(--shadow-sm)"; e.currentTarget.style.transform = ""; }}
-                >
-                  <div className="w-11 h-11 rounded-[10px] flex items-center justify-center text-lg flex-shrink-0" style={{ background: "var(--accent-light)" }}>
-                    <v.icon size={22} strokeWidth={1.5} />
+              {values.map((v) => {
+                const Icon = v.icon;
+                return (
+                  <div
+                    key={v.title}
+                    className="flex gap-4 items-start px-4 py-4 rounded-[18px] transition-all cursor-default"
+                    style={{ background: "var(--bg)", border: "1px solid var(--border)", boxShadow: "var(--shadow-sm)" }}
+                    onMouseEnter={(e) => { e.currentTarget.style.boxShadow = "var(--shadow-md)"; e.currentTarget.style.transform = "translateX(4px)"; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.boxShadow = "var(--shadow-sm)"; e.currentTarget.style.transform = ""; }}
+                  >
+                    <div className="w-11 h-11 rounded-[10px] flex items-center justify-center text-lg flex-shrink-0" style={{ background: "var(--accent-light)" }}>
+                      <Icon size={22} strokeWidth={1.5} />
+                    </div>
+                    <div>
+                      <h4 className="text-[15px] font-semibold mb-1" style={{ color: "var(--primary)" }}>{v.title}</h4>
+                      <p className="text-[13px] leading-relaxed" style={{ color: "var(--text-muted)" }}>{v.desc}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="text-[15px] font-semibold mb-1" style={{ color: "var(--primary)" }}>{v.title}</h4>
-                    <p className="text-[13px] leading-relaxed" style={{ color: "var(--text-muted)" }}>{v.desc}</p>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

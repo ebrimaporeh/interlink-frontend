@@ -1,12 +1,11 @@
 import { useState, useEffect } from "react";
-import { Nav } from "../components/common/Nav.jsx";
 import { useFadeUp } from "../hooks/useFadeUp.js";
-import { courses, courseFilters } from "../data/data.js";
+import { useCourses, useCourseStats } from "../hooks/useCourses.js";
+import { transformCourse } from "../api/transforms.js";
 import { EnrollModal } from "../components/common/EnrollModal.jsx";
-import { 
-  FaClock, 
-  FaTag, 
-  FaArrowRight, 
+import {
+  FaClock,
+  FaArrowRight,
   FaCheckCircle,
   FaGraduationCap,
   FaChartLine,
@@ -29,43 +28,72 @@ export default function CoursesPage() {
 
   useFadeUp();
 
-  // Filter courses based on category and search term
+  // ── API data ───────────────────────────────────────────────
+  const { data: coursesData } = useCourses();
+  const { data: statsData } = useCourseStats();
+
+  const rawCourses = coursesData
+    ? (Array.isArray(coursesData) ? coursesData : coursesData.results || [])
+    : null;
+
+  const courses = rawCourses ? rawCourses.map(transformCourse) : [];
+
+  // Build filter list from live data
+  const courseFilters = [
+    { label: "All Programs", value: "all" },
+    ...(rawCourses && rawCourses.length > 0
+      ? Array.from(new Set(courses.map((c) => c.category))).map((cat) => {
+          const found = courses.find((c) => c.category === cat);
+          return { label: found ? found.tagLabel : cat, value: cat };
+        })
+      : []),
+  ];
+
+  const stats = [
+    {
+      icon: FaGraduationCap,
+      value: statsData?.total_students != null
+        ? `${Number(statsData.total_students).toLocaleString()}+`
+        : "—",
+      label: "Graduates",
+    },
+    {
+      icon: FaBookOpen,
+      value: statsData?.total_courses != null
+        ? `${statsData.total_courses}+`
+        : "—",
+      label: "Programs",
+    },
+    { icon: FaUsers, value: "—", label: "Expert Teachers" },
+    { icon: FaAward, value: "—", label: "Success Rate" },
+  ];
+
+  // ── Filter / search ────────────────────────────────────────
   const filteredCourses = courses.filter(course => {
     const matchesCategory = activeFilter === "all" || course.category === activeFilter;
-    const matchesSearch = course.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         course.desc.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         course.modules.some(module => module.toLowerCase().includes(searchTerm.toLowerCase()));
+    const term = searchTerm.toLowerCase();
+    const matchesSearch =
+      course.title.toLowerCase().includes(term) ||
+      course.desc.toLowerCase().includes(term) ||
+      course.modules.some(m => m.toLowerCase().includes(term));
     return matchesCategory && matchesSearch;
   });
 
-  // Get featured courses (first 3 for highlights)
-  const featuredCourses = courses.slice(0, 3);
+  const featuredCourses = courses.filter(c => c.is_featured).slice(0, 3);
+  const displayFeatured = featuredCourses.length > 0 ? featuredCourses : courses.slice(0, 3);
 
-  // Statistics
-  const stats = [
-    { icon: FaGraduationCap, value: "1,200+", label: "Graduates" },
-    { icon: FaBookOpen, value: "9+", label: "Programs" },
-    { icon: FaUsers, value: "45+", label: "Expert Teachers" },
-    { icon: FaAward, value: "98%", label: "Success Rate" }
-  ];
+  // ── Handlers ───────────────────────────────────────────────
+  const handleViewDetails = (course) => setSelectedCourse(course);
+  const closeDetails = () => setSelectedCourse(null);
 
-  const handleViewDetails = (course) => {
-    setSelectedCourse(course);
-    document.body.style.overflow = "hidden";
-  };
+  useEffect(() => {
+    document.body.style.overflow = selectedCourse ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [selectedCourse]);
 
-  const closeDetails = () => {
-    setSelectedCourse(null);
-    document.body.style.overflow = "";
-  };
-
-  // Handle escape key
   useEffect(() => {
     const handleKey = (e) => {
-      if (e.key === "Escape") {
-        closeDetails();
-        setEnrollCourse(null);
-      }
+      if (e.key === "Escape") { closeDetails(); setEnrollCourse(null); }
     };
     document.addEventListener("keydown", handleKey);
     return () => document.removeEventListener("keydown", handleKey);
@@ -75,7 +103,7 @@ export default function CoursesPage() {
     <>
       <main>
         {/* Hero Section */}
-        <section 
+        <section
           className="relative pt-[120px] pb-[80px] px-[5%] overflow-hidden"
           style={{ background: "linear-gradient(135deg, var(--primary) 0%, #0a4565 100%)" }}
         >
@@ -83,7 +111,7 @@ export default function CoursesPage() {
             <div className="absolute top-20 left-10 w-72 h-72 bg-white rounded-full blur-3xl" />
             <div className="absolute bottom-20 right-10 w-96 h-96 bg-white rounded-full blur-3xl" />
           </div>
-          
+
           <div className="relative max-w-[1200px] mx-auto text-center z-10">
             <div className="fade-up">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 bg-white/10 backdrop-blur-sm">
@@ -135,12 +163,17 @@ export default function CoursesPage() {
                 Our most sought-after programs that have helped hundreds of students launch successful careers.
               </p>
             </div>
+            {!rawCourses ? (
+              <div className="grid md:grid-cols-3 gap-6">
+                {[0,1,2].map((i) => <div key={i} className="rounded-2xl animate-pulse" style={{ background: "var(--bg)", border: "1px solid var(--border)", height: "320px" }} />)}
+              </div>
+            ) : (
             <div className="grid md:grid-cols-3 gap-6">
-              {featuredCourses.map((course, index) => {
+              {displayFeatured.map((course, index) => {
                 const Icon = course.bannerIcon;
                 return (
-                  <div 
-                    key={course.id} 
+                  <div
+                    key={course.id}
                     className={`fade-up fade-up-delay-${index + 1} group rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 cursor-pointer`}
                     style={{ background: "var(--bg)", border: "1px solid var(--border)", boxShadow: "var(--shadow-sm)" }}
                     onClick={() => handleViewDetails(course)}
@@ -183,6 +216,7 @@ export default function CoursesPage() {
                 );
               })}
             </div>
+            )}
           </div>
         </section>
 
@@ -242,14 +276,10 @@ export default function CoursesPage() {
                           : { background: "var(--white)", border: "1px solid var(--border)", color: "var(--text-muted)" }
                       }
                       onMouseEnter={(e) => {
-                        if (activeFilter !== filter.value) {
-                          e.currentTarget.style.background = "var(--accent-light)";
-                        }
+                        if (activeFilter !== filter.value) e.currentTarget.style.background = "var(--accent-light)";
                       }}
                       onMouseLeave={(e) => {
-                        if (activeFilter !== filter.value) {
-                          e.currentTarget.style.background = "var(--white)";
-                        }
+                        if (activeFilter !== filter.value) e.currentTarget.style.background = "var(--white)";
                       }}
                     >
                       {filter.label}
@@ -264,10 +294,7 @@ export default function CoursesPage() {
                   {courseFilters.map((filter) => (
                     <button
                       key={filter.value}
-                      onClick={() => {
-                        setActiveFilter(filter.value);
-                        setShowFilters(false);
-                      }}
+                      onClick={() => { setActiveFilter(filter.value); setShowFilters(false); }}
                       className="px-3 py-1.5 rounded-full text-xs font-medium transition-all"
                       style={
                         activeFilter === filter.value
@@ -288,13 +315,19 @@ export default function CoursesPage() {
             </div>
 
             {/* Courses Grid */}
-            {filteredCourses.length > 0 ? (
+            {!rawCourses ? (
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[0,1,2,3,4,5].map((i) => (
+                  <div key={i} className="rounded-2xl animate-pulse" style={{ background: "var(--white)", border: "1px solid var(--border)", height: "260px" }} />
+                ))}
+              </div>
+            ) : filteredCourses.length > 0 ? (
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredCourses.map((course, index) => {
                   const Icon = course.bannerIcon;
                   return (
-                    <div 
-                      key={course.id} 
+                    <div
+                      key={course.id}
                       className={`fade-up fade-up-delay-${(index % 3) + 1} group rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2`}
                       style={{ background: "var(--white)", border: "1px solid var(--border)", boxShadow: "var(--shadow-sm)" }}
                     >
@@ -316,18 +349,20 @@ export default function CoursesPage() {
                         </div>
                         <h3 className="text-lg font-bold mb-2 line-clamp-1" style={{ color: "var(--primary)" }}>{course.title}</h3>
                         <p className="text-sm mb-3 line-clamp-2" style={{ color: "var(--text-muted)" }}>{course.desc}</p>
-                        <div className="flex flex-wrap gap-1.5 mb-4">
-                          {course.modules.slice(0, 3).map((module, idx) => (
-                            <span key={idx} className="text-[10px] px-2 py-1 rounded-full" style={{ background: "var(--accent-light)", color: "var(--primary)" }}>
-                              {module}
-                            </span>
-                          ))}
-                          {course.modules.length > 3 && (
-                            <span className="text-[10px] px-2 py-1 rounded-full" style={{ background: "var(--accent-light)", color: "var(--primary)" }}>
-                              +{course.modules.length - 3}
-                            </span>
-                          )}
-                        </div>
+                        {course.modules.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 mb-4">
+                            {course.modules.slice(0, 3).map((module, idx) => (
+                              <span key={idx} className="text-[10px] px-2 py-1 rounded-full" style={{ background: "var(--accent-light)", color: "var(--primary)" }}>
+                                {module}
+                              </span>
+                            ))}
+                            {course.modules.length > 3 && (
+                              <span className="text-[10px] px-2 py-1 rounded-full" style={{ background: "var(--accent-light)", color: "var(--primary)" }}>
+                                +{course.modules.length - 3}
+                              </span>
+                            )}
+                          </div>
+                        )}
                         <div className="flex gap-2 pt-3 border-t" style={{ borderColor: "var(--border)" }}>
                           <button
                             onClick={() => handleViewDetails(course)}
@@ -361,10 +396,7 @@ export default function CoursesPage() {
                   We couldn't find any courses matching your criteria.
                 </p>
                 <button
-                  onClick={() => {
-                    setSearchTerm("");
-                    setActiveFilter("all");
-                  }}
+                  onClick={() => { setSearchTerm(""); setActiveFilter("all"); }}
                   className="px-4 py-2 rounded-lg text-sm font-medium transition-all"
                   style={{ background: "var(--primary)", color: "var(--accent)" }}
                 >
@@ -429,8 +461,8 @@ export default function CoursesPage() {
                 Our admissions team is here to help you choose the right program based on your goals and experience level.
               </p>
               <div className="flex flex-wrap gap-4 justify-center">
-                <a 
-                  href="/contact" 
+                <a
+                  href="/contact"
                   className="inline-flex items-center gap-2 px-8 py-3 rounded-xl font-semibold transition-all hover:-translate-y-1"
                   style={{ background: "white", color: "var(--primary)" }}
                   onMouseEnter={(e) => { e.currentTarget.style.background = "var(--accent)"; e.currentTarget.style.color = "var(--primary)"; }}
@@ -438,8 +470,8 @@ export default function CoursesPage() {
                 >
                   Talk to an Advisor <FaArrowRight size={14} />
                 </a>
-                <a 
-                  href="/contact" 
+                <a
+                  href="/contact"
                   className="inline-flex items-center gap-2 px-8 py-3 rounded-xl font-semibold transition-all hover:-translate-y-1"
                   style={{ border: "2px solid white", color: "white" }}
                   onMouseEnter={(e) => { e.currentTarget.style.background = "white"; e.currentTarget.style.color = "var(--primary)"; }}
@@ -465,9 +497,9 @@ export default function CoursesPage() {
             </div>
             <div className="p-6">
               <div className={`h-32 flex items-center justify-center rounded-xl mb-6 ${selectedCourse.bannerClass}`}>
-                {React.createElement(selectedCourse.bannerIcon, { size: 64, strokeWidth: 1, style: { color: "white", opacity: 0.9 } })}
+                {(() => { const Icon = selectedCourse.bannerIcon; return <Icon size={64} strokeWidth={1} style={{ color: "white", opacity: 0.9 }} />; })()}
               </div>
-              
+
               <h3 className="text-2xl font-bold mb-2" style={{ color: "var(--primary)" }}>{selectedCourse.title}</h3>
               <div className="flex items-center gap-4 mb-4">
                 <span className={`${selectedCourse.tagClass} text-xs font-bold uppercase px-2 py-1 rounded-full`}>{selectedCourse.tagLabel}</span>
@@ -477,27 +509,26 @@ export default function CoursesPage() {
                 </div>
                 <div className="font-bold text-lg" style={{ color: "var(--primary)" }}>{selectedCourse.price}</div>
               </div>
-              
+
               <p className="text-base mb-6 leading-relaxed" style={{ color: "var(--text-muted)" }}>{selectedCourse.desc}</p>
-              
-              <div className="mb-6">
-                <h4 className="font-semibold mb-3" style={{ color: "var(--primary)" }}>What You'll Learn:</h4>
-                <div className="grid grid-cols-2 gap-2">
-                  {selectedCourse.modules.map((module, idx) => (
-                    <div key={idx} className="flex items-center gap-2 text-sm" style={{ color: "var(--text-muted)" }}>
-                      <FaCheckCircle size={14} style={{ color: "var(--accent)" }} />
-                      <span>{module}</span>
-                    </div>
-                  ))}
+
+              {selectedCourse.modules.length > 0 && (
+                <div className="mb-6">
+                  <h4 className="font-semibold mb-3" style={{ color: "var(--primary)" }}>What You'll Learn:</h4>
+                  <div className="grid grid-cols-2 gap-2">
+                    {selectedCourse.modules.map((module, idx) => (
+                      <div key={idx} className="flex items-center gap-2 text-sm" style={{ color: "var(--text-muted)" }}>
+                        <FaCheckCircle size={14} style={{ color: "var(--accent)" }} />
+                        <span>{module}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
-              
+              )}
+
               <div className="flex gap-3">
                 <button
-                  onClick={() => {
-                    setEnrollCourse(selectedCourse);
-                    closeDetails();
-                  }}
+                  onClick={() => { setEnrollCourse(selectedCourse); closeDetails(); }}
                   className="flex-1 py-3 rounded-xl font-semibold transition-all"
                   style={{ background: "var(--primary)", color: "var(--accent)" }}
                   onMouseEnter={(e) => { e.currentTarget.style.background = "#0a4565"; e.currentTarget.style.color = "white"; }}

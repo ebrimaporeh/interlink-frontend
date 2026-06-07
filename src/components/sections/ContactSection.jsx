@@ -1,13 +1,35 @@
 import { useState } from "react";
 import { contactInfo, contactProgramOptions } from "../../data/data.js";
+import { useContactForm } from "../../hooks/useContact.js";
+import { useCourses } from "../../hooks/useCourses.js";
 
 export function ContactSection() {
   const [form, setForm] = useState({ firstName: "", lastName: "", email: "", phone: "", program: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
 
+  const contactMutation = useContactForm();
+
+  // Build program options from live courses or fall back to static list
+  const { data: coursesData } = useCourses();
+  const rawCourses = coursesData
+    ? (Array.isArray(coursesData) ? coursesData : coursesData.results || [])
+    : null;
+  const programOptions = rawCourses && rawCourses.length > 0
+    ? ["Select a program…", ...rawCourses.map((c) => c.title), "Other / General Inquiry"]
+    : contactProgramOptions;
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    const payload = {
+      name: `${form.firstName} ${form.lastName}`.trim(),
+      email: form.email,
+      phone: form.phone,
+      program: form.program,
+      message: form.message,
+    };
+    contactMutation.mutate(payload, {
+      onSuccess: () => setSubmitted(true),
+    });
   };
 
   const inputStyle = {
@@ -77,7 +99,7 @@ export function ContactSection() {
                   <div className="flex flex-col gap-1">
                     <label className="text-xs font-semibold" style={{ color: "var(--text-muted)" }}>Program of Interest</label>
                     <select value={form.program} onChange={(e) => setForm({ ...form, program: e.target.value })} style={{ ...inputStyle, appearance: "none" }}>
-                      {contactProgramOptions.map((opt) => <option key={opt}>{opt}</option>)}
+                      {programOptions.map((opt) => <option key={opt}>{opt}</option>)}
                     </select>
                   </div>
                   <div className="flex flex-col gap-1">
@@ -90,14 +112,20 @@ export function ContactSection() {
                       style={{ ...inputStyle, resize: "vertical" }}
                     />
                   </div>
+                  {contactMutation.isError && (
+                    <div className="rounded-xl p-3 text-sm" style={{ background: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.2)", color: "#b91c1c" }}>
+                      Something went wrong. Please try again or contact us directly.
+                    </div>
+                  )}
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl font-semibold text-sm mt-1 transition-all"
+                    disabled={contactMutation.isPending}
+                    className="w-full py-3.5 rounded-xl font-semibold text-sm mt-1 transition-all disabled:opacity-70"
                     style={{ background: "var(--primary)", color: "var(--accent)" }}
-                    onMouseEnter={(e) => { e.currentTarget.style.background = "#0a4565"; e.currentTarget.style.color = "white"; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.background = "var(--primary)"; e.currentTarget.style.color = "var(--accent)"; }}
+                    onMouseEnter={(e) => { if (!contactMutation.isPending) { e.currentTarget.style.background = "#0a4565"; e.currentTarget.style.color = "white"; } }}
+                    onMouseLeave={(e) => { if (!contactMutation.isPending) { e.currentTarget.style.background = "var(--primary)"; e.currentTarget.style.color = "var(--accent)"; } }}
                   >
-                    Send Message →
+                    {contactMutation.isPending ? "Sending…" : "Send Message →"}
                   </button>
                 </form>
               ) : (

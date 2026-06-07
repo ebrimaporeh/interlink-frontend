@@ -1,9 +1,18 @@
 import { useState } from "react";
-import { galleryItems } from "../../data/data.js";
 import { Lightbox } from "../common/Lightbox.jsx";
+import { useGalleryItems } from "../../hooks/useContent.js";
+import { transformGalleryItem } from "../../api/transforms.js";
 
 export function GallerySection() {
   const [lightboxItem, setLightboxItem] = useState(null);
+
+  const { data: galleryData, isLoading } = useGalleryItems();
+
+  const rawItems = galleryData
+    ? (Array.isArray(galleryData) ? galleryData : galleryData.results || [])
+    : [];
+
+  const items = rawItems.map(transformGalleryItem);
 
   return (
     <section id="gallery" className="py-[100px] px-[5%]" style={{ background: "var(--bg)" }}>
@@ -20,26 +29,34 @@ export function GallerySection() {
           </p>
         </div>
 
-        <div className="gallery-masonry fade-up">
-          {galleryItems.map((item, i) => (
-            <div key={i} className="gallery-item" onClick={() => setLightboxItem(item)}>
-              {item.type === "video" ? (
-                <>
-                  <span className="vid-badge">▶ Video</span>
-                  <video muted loop autoPlay playsInline poster={item.poster}>
-                    <source src={item.src} type="video/mp4" />
-                  </video>
-                </>
-              ) : (
-                <img src={item.src} alt={item.alt} loading="lazy" />
-              )}
-              <div className="gallery-caption">
-                <h4>{item.caption}</h4>
-                <p>{item.sub}</p>
+        {isLoading ? (
+          <div className="gallery-masonry fade-up">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className="gallery-item animate-pulse" style={{ background: "var(--border)", minHeight: "200px" }} />
+            ))}
+          </div>
+        ) : items.length === 0 ? null : (
+          <div className="gallery-masonry fade-up">
+            {items.map((item, i) => (
+              <div key={item.id ?? i} className="gallery-item" onClick={() => setLightboxItem(item)}>
+                {item.type === "video" ? (
+                  <>
+                    <span className="vid-badge">▶ Video</span>
+                    <video muted loop autoPlay playsInline poster={item.poster}>
+                      <source src={item.src} type="video/mp4" />
+                    </video>
+                  </>
+                ) : (
+                  <img src={item.src} alt={item.alt} loading="lazy" />
+                )}
+                <div className="gallery-caption">
+                  <h4>{item.caption}</h4>
+                  <p>{item.sub}</p>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {lightboxItem && <Lightbox item={lightboxItem} onClose={() => setLightboxItem(null)} />}

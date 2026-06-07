@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
 import { Layout } from './components/layout/Layout';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
@@ -8,8 +9,10 @@ import ResourcesPage from './pages/ResourcesPage';
 import PoliciesPage from './pages/PoliciesPage';
 import ContactPage from './pages/ContactPage';
 import NotFoundPage from './pages/NotFoundPage';
-// import TeamPage from './pages/TeamPage';
 import BlogPage from './pages/BlogPage';
+import AdminQueryProvider from './admin/providers/QueryProvider.jsx';
+
+const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
 
 // Placeholder components for pages not yet created
 // const BlogPage = () => (
@@ -34,6 +37,19 @@ function App() {
   return (
     <Router>
       <Routes>
+        {/* Admin panel — own QueryProvider (no persistence, always fresh) */}
+        <Route
+          path="/admin/*"
+          element={
+            <AdminQueryProvider>
+              <Suspense fallback={null}>
+                <AdminApp />
+              </Suspense>
+            </AdminQueryProvider>
+          }
+        />
+
+        {/* Public site */}
         <Route path="/" element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="about" element={<AboutPage />} />
@@ -42,10 +58,7 @@ function App() {
           <Route path="resources" element={<ResourcesPage />} />
           <Route path="policies" element={<PoliciesPage />} />
           <Route path="contact" element={<ContactPage />} />
-          {/* <Route path="team" element={<TeamPage />} /> */}
-          <Route path="blog" element={<BlogPage />} />
-
-
+          {/* <Route path="blog" element={<BlogPage />} /> */}
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

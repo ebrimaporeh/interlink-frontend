@@ -1,8 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Nav } from "../components/common/Nav.jsx";
 import { Footer } from "../components/sections/Footer.jsx";
 import { contactInfo, contactProgramOptions } from "../data/data.js";
 import { useFadeUp } from "../hooks/useFadeUp.js";
+import { useContactForm } from "../hooks/useContact.js";
+import { useCourses } from "../hooks/useCourses.js";
 import { 
   FaMapMarkerAlt, 
   FaPhone, 
@@ -33,19 +35,32 @@ export default function ContactPage() {
     message: ""
   });
   const [submitted, setSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useFadeUp();
 
-  const handleSubmit = async (e) => {
+  const contactMutation = useContactForm();
+
+  // Build program options from live courses or fall back to static list
+  const { data: coursesData } = useCourses();
+  const rawCourses = coursesData
+    ? (Array.isArray(coursesData) ? coursesData : coursesData.results || [])
+    : null;
+  const programOptions = rawCourses && rawCourses.length > 0
+    ? ["Select a program…", ...rawCourses.map((c) => c.title), "Other / General Inquiry"]
+    : contactProgramOptions;
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate API call
-    setTimeout(() => {
-      setSubmitted(true);
-      setIsSubmitting(false);
-    }, 1500);
+    const payload = {
+      name: `${form.firstName} ${form.lastName}`.trim(),
+      email: form.email,
+      phone: form.phone,
+      program: form.program,
+      message: form.message,
+    };
+    contactMutation.mutate(payload, {
+      onSuccess: () => setSubmitted(true),
+    });
   };
 
   const handleChange = (e) => {
@@ -324,7 +339,7 @@ export default function ContactPage() {
                           onFocus={(e) => e.target.style.borderColor = "var(--accent)"}
                           onBlur={(e) => e.target.style.borderColor = "var(--border)"}
                         >
-                          {contactProgramOptions.map((opt, idx) => (
+                          {programOptions.map((opt, idx) => (
                             <option key={idx} value={opt}>{opt}</option>
                           ))}
                         </select>
@@ -344,16 +359,21 @@ export default function ContactPage() {
                         />
                       </div>
 
+                      {contactMutation.isError && (
+                        <div className="rounded-xl p-3 text-sm" style={{ background: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.2)", color: "#b91c1c" }}>
+                          Something went wrong. Please try again or contact us directly.
+                        </div>
+                      )}
                       <button
                         type="submit"
-                        disabled={isSubmitting}
+                        disabled={contactMutation.isPending}
                         className="w-full py-3.5 rounded-xl font-semibold text-sm transition-all disabled:opacity-70 flex items-center justify-center gap-2"
                         style={{ background: "var(--primary)", color: "var(--accent)" }}
-                        onMouseEnter={(e) => { if (!isSubmitting) { e.currentTarget.style.background = "#0a4565"; e.currentTarget.style.color = "white"; } }}
-                        onMouseLeave={(e) => { if (!isSubmitting) { e.currentTarget.style.background = "var(--primary)"; e.currentTarget.style.color = "var(--accent)"; } }}
+                        onMouseEnter={(e) => { if (!contactMutation.isPending) { e.currentTarget.style.background = "#0a4565"; e.currentTarget.style.color = "white"; } }}
+                        onMouseLeave={(e) => { if (!contactMutation.isPending) { e.currentTarget.style.background = "var(--primary)"; e.currentTarget.style.color = "var(--accent)"; } }}
                       >
-                        {isSubmitting ? (
-                          <>Sending... <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></div></>
+                        {contactMutation.isPending ? (
+                          <>Sending… <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></div></>
                         ) : (
                           <>Send Message <FaPaperPlane size={14} /></>
                         )}
@@ -375,6 +395,7 @@ export default function ContactPage() {
                       <button
                         onClick={() => {
                           setSubmitted(false);
+                          contactMutation.reset();
                           setForm({ firstName: "", lastName: "", email: "", phone: "", program: "", message: "" });
                         }}
                         className="px-6 py-2 rounded-xl text-sm font-semibold transition-all"

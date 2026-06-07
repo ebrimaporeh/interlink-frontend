@@ -1,6 +1,37 @@
 import { heroStats, heroModules } from "../../data/data.js";
+import { useCourseStats } from "../../hooks/useCourses.js";
 
 export function HeroSection() {
+  const { data: statsData } = useCourseStats();
+
+  // Map API stats to the { num, suffix, label } shape the UI expects.
+  // Fall back to static heroStats if the API hasn't responded yet.
+  const displayStats = statsData
+    ? [
+        {
+          num: statsData.total_students != null
+            ? Number(statsData.total_students).toLocaleString()
+            : heroStats[0].num,
+          suffix: '+',
+          label: 'Graduates',
+        },
+        {
+          num: statsData.total_courses != null
+            ? String(statsData.total_courses)
+            : heroStats[1].num,
+          suffix: '+',
+          label: 'Programs',
+        },
+        {
+          num: statsData.average_rating != null
+            ? String(Math.round(statsData.average_rating))
+            : heroStats[2].num,
+          suffix: '%',
+          label: 'Satisfaction',
+        },
+      ]
+    : heroStats;
+
   const smoothScroll = (href) => {
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -18,17 +49,6 @@ export function HeroSection() {
       <div className="relative z-[2] grid grid-cols-1 md:grid-cols-2 gap-[80px] items-center max-w-[1200px] mx-auto w-full">
         {/* Content */}
         <div>
-          <div
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-7 text-[11px] font-semibold uppercase tracking-[0.08em]"
-            style={{
-              background: "var(--accent-light)",
-              border: "1px solid rgba(148,189,209,0.4)",
-              color: "var(--primary)",
-            }}
-          >
-            <span className="eyebrow-dot" />
-            Accredited Digital Learning Center
-          </div>
 
           <h1
             className="font-serif mb-6 leading-[1.06]"
@@ -79,7 +99,7 @@ export function HeroSection() {
           </div>
 
           <div className="flex gap-10 pt-8" style={{ borderTop: "1px solid var(--border)" }}>
-            {heroStats.map((stat) => (
+            {displayStats.map((stat) => (
               <div key={stat.label}>
                 <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: "2.4rem", color: "var(--primary)", lineHeight: 1 }}>
                   {stat.num}<span style={{ color: "var(--accent)" }}>{stat.suffix}</span>
@@ -149,17 +169,6 @@ export function HeroSection() {
               })}
             </div>
           </div>
-
-          {["🏆 Top Rated College", "📜 Certified Programs"].map((label, i) => (
-            <div
-              key={i}
-              className={`absolute bg-white rounded-2xl px-4 py-3 flex items-center gap-2.5 text-sm font-semibold whitespace-nowrap ${i === 0 ? "hero-chip-1 top-2 -right-5" : "hero-chip-2 bottom-5 -left-8"}`}
-              style={{ border: "1px solid var(--border)", boxShadow: "var(--shadow-lg)", color: "var(--primary)" }}
-            >
-              <span className="text-lg">{label.split(" ")[0]}</span>
-              <span>{label.split(" ").slice(1).join(" ")}</span>
-            </div>
-          ))}
         </div>
       </div>
     </section>
